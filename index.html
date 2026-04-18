@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portofolio - R. Bintang C.D.P</title>
+  
+  <!-- FAVICON: Inisial B -->
+  <link rel="icon" type="image/svg+xml" href="image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23e94560'/%3E%3Ctext x='50' y='72' font-family='Segoe UI, sans-serif' font-size='60' font-weight='700' fill='white' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Portofolio R. Bintang C.D.P - Mobile Developer & UI/UX Enthusiast dari Politeknik Negeri Jember. Spesialis Android, Flutter, Java, Laravel."/>
+  <meta name="keywords" content="portofolio, android developer, ui/ux, flutter, java, laravel, bintang, polije"/>
+  <meta name="author" content="R. Bintang C.D.P"/>
+  <meta property="og:title" content="Portofolio - R. Bintang C.D.P"/>
+  <meta property="og:description" content="Mobile Developer & UI/UX Enthusiast"/>
+  <meta property="og:type" content="website"/>
+
+  <style>
+    /* ===== RESET & BASE ===== */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #333; line-height: 1.6; }
+    a { text-decoration: none; color: inherit; transition: 0.3s; }
+    ul { list-style: none; }
+    img { max-width: 100%; display: block; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+    .section-title { text-align: center; font-size: 2rem; margin-bottom: 10px; color: #1a1a2e; }
+    .section-subtitle { text-align: center; color: #777; margin-bottom: 50px; font-size: 1rem; }
+    section { padding: 80px 0; }
+
+    /* ===== NAVBAR ===== */
+    nav { position: fixed; top: 0; width: 100%; background: rgba(26, 26, 46, 0.95); backdrop-filter: blur(10px); z-index: 1000; padding: 15px 0; transition: box-shadow 0.3s; }
+    nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.3); }
+    nav .container { display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.5rem; font-weight: 700; color: #e94560; }
+    .nav-links { display: flex; gap: 30px; }
+    .nav-links a { color: #eee; font-weight: 500; position: relative; padding-bottom: 4px; }
+    .nav-links a::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: #e94560; transition: width 0.3s; }
+    .nav-links a:hover { color: #e94560; }
+    .nav-links a:hover::after { width: 100%; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; }
+    .hamburger span { width: 25px; height: 3px; background: #eee; border-radius: 3px; transition: 0.3s; }
+
+    /* ===== HERO ===== */
+    .hero { min-height: 100vh; display: flex; align-items: center; background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); color: #fff; padding-top: 80px; }
+    .hero .container { display: flex; align-items: center; justify-content: space-between; gap: 40px; }
+    .hero-text { flex: 1; }
+    .hero-text .greeting { font-size: 1.1rem; color: #e94560; margin-bottom: 10px; font-weight: 500; }
+    .hero-text h1 { font-size: 3rem; margin-bottom: 10px; line-height: 1.2; }
+    .hero-text h1 span { color: #e94560; }
+    .hero-text .tagline { font-size: 1.2rem; color: #aaa; margin-bottom: 30px; }
+    .hero-buttons { display: flex; gap: 15px; flex-wrap: wrap; }
+    .btn { padding: 12px 30px; border-radius: 50px; font-weight: 600; font-size: 0.95rem; cursor: pointer; transition: transform 0.3s, box-shadow 0.3s; border: none; display: inline-block; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: #e94560; color: #fff; box-shadow: 0 4px 15px rgba(233, 69, 96, 0.4); }
+    .btn-primary:hover { box-shadow: 0 6px 25px rgba(233, 69, 96, 0.6); }
+    .btn-outline { background: transparent; color: #fff; border: 2px solid #e94560; }
+    .btn-outline:hover { background: #e94560; box-shadow: 0 4px 15px rgba(233, 69, 96, 0.4); }
+    .hero-image { flex: 1; display: flex; justify-content: center; }
+    .hero-avatar {
+      width: 300px; height: 300px; border-radius: 50%;
+      overflow: hidden; border: 4px solid #e94560;
+      box-shadow: 0 0 40px rgba(233, 69, 96, 0.3);
+      animation: float 3s ease-in-out infinite;
+    }
+    .hero-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+
+    /* ===== ABOUT ===== */
+    .about { background: #f8f9fa; }
+    .about-content { display: flex; gap: 50px; align-items: center; }
+    .about-image { flex: 1; display: flex; justify-content: center; }
+    .about-img-box {
+      width: 280px; height: 280px; border-radius: 20px;
+      overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+    .about-img-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .about-text { flex: 1; }
+    .about-text h3 { font-size: 1.5rem; margin-bottom: 15px; color: #1a1a2e; }
+    .about-text p { color: #555; margin-bottom: 15px; }
+    .about-info { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+    .about-info div { font-size: 0.95rem; }
+    .about-info strong { color: #1a1a2e; }
+
+    /* ===== SKILLS ===== */
+    .skills { background: #fff; }
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 25px; }
+    .skill-card { background: #f8f9fa; border-radius: 15px; padding: 30px 15px; text-align: center; box-shadow: 0 5px 20px rgba(0,0,0,0.05); transition: transform 0.3s; }
+    .skill-card:hover { transform: translateY(-8px); box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+    .skill-icon { font-size: 2.5rem; margin-bottom: 10px; }
+    .skill-card h4 { font-size: 0.9rem; color: #1a1a2e; }
+
+    /* ===== PROJECTS ===== */
+    .projects { background: #f8f9fa; }
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+    .project-card { background: #fff; border-radius: 15px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.05); transition: transform 0.3s; }
+    .project-card:hover { transform: translateY(-8px); box-shadow: 0 15px 40px rgba(0,0,0,0.12); }
+    .project-img { height: 200px; background: #f8f9fa; overflow: hidden; position: relative; }
+    .project-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
+    .project-card:hover .project-img img { transform: scale(1.05); }
+    .project-info { padding: 25px; }
+    .project-info h3 { font-size: 1.2rem; margin-bottom: 10px; color: #1a1a2e; }
+    .project-info p { color: #666; font-size: 0.9rem; margin-bottom: 15px; }
+    .project-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 15px; }
+    .project-tags span { background: #e8e8e8; color: #555; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; }
+    .project-links { display: flex; gap: 12px; }
+    .project-links a { color: #e94560; font-weight: 600; font-size: 0.9rem; display: flex; align-items: center; gap: 5px; }
+    .project-links a:hover { color: #1a1a2e; transform: translateX(3px); }
+
+    /* ===== CONTACT ===== */
+    .contact-wrapper { display: flex; gap: 50px; flex-wrap: wrap; }
+    .contact-info { flex: 1; min-width: 250px; }
+    .contact-info h3 { font-size: 1.5rem; margin-bottom: 15px; color: #1a1a2e; }
+    .contact-info p { color: #666; margin-bottom: 25px; }
+    .contact-item { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; }
+    .contact-icon { width: 50px; height: 50px; background: linear-gradient(135deg, #e94560, #0f3460); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; }
+    .contact-item h4 { font-size: 0.95rem; color: #1a1a2e; }
+    .contact-item span { color: #666; font-size: 0.9rem; }
+    .contact-form { flex: 1; min-width: 250px; }
+    .form-group { margin-bottom: 20px; }
+    .form-group input, .form-group textarea { width: 100%; padding: 14px 18px; border: 2px solid #e0e0e0; border-radius: 10px; font-size: 0.95rem; font-family: inherit; transition: border-color 0.3s; outline: none; background: #fafafa; }
+    .form-group input:focus, .form-group textarea:focus { border-color: #e94560; background: #fff; }
+    .form-group textarea { height: 140px; resize: vertical; }
+
+    /* ===== FOOTER ===== */
+    footer { background: #1a1a2e; color: #aaa; text-align: center; padding: 40px 0 30px; }
+    .footer-socials { display: flex; justify-content: center; gap: 25px; margin-bottom: 20px; }
+    .social-link { display: inline-flex; align-items: center; justify-content: center; width: 45px; height: 45px; background: rgba(255,255,255,0.1); border-radius: 50%; color: #eee; font-size: 1.2rem; transition: 0.3s; }
+    .social-link:hover { background: #e94560; color: #fff; transform: translateY(-3px); }
+    .footer-text { font-size: 0.9rem; margin-top: 10px; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .hamburger { display: flex; }
+      .nav-links { position: fixed; top: 0; right: -100%; width: 70%; height: 100vh; background: #1a1a2e; flex-direction: column; justify-content: center; align-items: center; gap: 40px; transition: right 0.4s; }
+      .nav-links.active { right: 0; }
+      .nav-links a { font-size: 1.2rem; }
+      .hero .container { flex-direction: column-reverse; text-align: center; }
+      .hero-text h1 { font-size: 2rem; }
+      .hero-buttons { justify-content: center; }
+      .hero-avatar { width: 200px; height: 200px; }
+      .about-content { flex-direction: column; text-align: center; }
+      .about-info { grid-template-columns: 1fr; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .contact-wrapper { flex-direction: column; }
+    }
+
+    /* ===== ANIMATIONS ===== */
+    .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <div class="container">
+      <a href="#" class="logo">Bintang.</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#beranda" onclick="closeMenu()">Beranda</a></li>
+        <li><a href="#tentang" onclick="closeMenu()">Tentang</a></li>
+        <li><a href="#keahlian" onclick="closeMenu()">Keahlian</a></li>
+        <li><a href="#proyek" onclick="closeMenu()">Proyek</a></li>
+        <li><a href="#kontak" onclick="closeMenu()">Kontak</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="beranda">
+    <div class="container">
+      <div class="hero-text">
+        <p class="greeting">👋 Halo, saya</p>
+        <h1>R. Bintang <span>C.D.P</span></h1>
+        <p class="tagline">Mobile Developer & UI/UX Enthusiast. Membangun aplikasi Android & Web yang intuitif untuk UMKM dan edukasi.</p>
+        <div class="hero-buttons">
+          <a href="#proyek" class="btn btn-primary">Lihat Proyek</a>
+          <a href="#kontak" class="btn btn-outline">Hubungi Saya</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <div class="hero-avatar">
+          <img src="foto-profil.jpg" alt="Foto R. Bintang C.D.P" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="tentang">
+    <div class="container">
+      <h2 class="section-title fade-in">Tentang Saya</h2>
+      <p class="section-subtitle fade-in">Kenali saya lebih dekat</p>
+      <div class="about-content">
+        <div class="about-image fade-in">
+          <div class="about-img-box">
+            <img src="foto-profil.jpg" alt="Foto Profil Bintang" />
+          </div>
+        </div>
+        <div class="about-text fade-in">
+          <h3>Mahasiswa D4 Teknik Informatika | UI/UX & Android Developer</h3>
+          <p>Saya memiliki fokus kuat pada perancangan antarmuka pengguna yang intuitif dan pengembangan aplikasi mobile berbasis Android. Berpengalaman dalam membuat wireframe, prototipe, hingga implementasi kode fungsional menggunakan Java, Flutter, dan Laravel.</p>
+          <p>Adaptif, komunikatif, dan terbiasa bekerja dalam tim serta lingkungan keorganisasian. Selalu antusias belajar teknologi baru dan menerapkannya untuk solusi nyata.</p>
+          <div class="about-info">
+            <div><strong>Nama:</strong> R. Bintang C.D.P</div>
+            <div><strong>Kampus:</strong> Politeknik Negeri Jember (PSDKU Nganjuk)</div>
+            <div><strong>Email:</strong> fereysidio@email.com</div>
+            <div><strong>Lokasi:</strong> Nganjuk, Jawa Timur</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="skills" id="keahlian">
+    <div class="container">
+      <h2 class="section-title fade-in">Keahlian</h2>
+      <p class="section-subtitle fade-in">Teknologi & Tools yang saya gunakan</p>
+      <div class="skills-grid">
+        <div class="skill-card fade-in"><div class="skill-icon">☕</div><h4>Java</h4></div>
+        <div class="skill-card fade-in"><div class="skill-icon">🐦</div><h4>Dart/Flutter</h4></div>
+        <div class="skill-card fade-in"><div class="skill-icon">🌐</div><h4>PHP/Laravel</h4></div>
+        <div class="skill-card fade-in"><div class="skill-icon">🗄️</div><h4>MySQL</h4></div>
+        <div class="skill-card fade-in"><div class="skill-icon">🎨</div><h4>Figma</h4></div>
+        <div class="skill-card fade-in"><div class="skill-icon">🛠️</div><h4>Git/GitHub</h4></div>
+        <div class="skill-card fade-in"><div class="skill-icon">📱</div><h4>Android Studio</h4></div>
+        <div class="skill-card fade-in"><div class="skill-icon">💻</div><h4>VS Code</h4></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="projects" id="proyek">
+    <div class="container">
+      <h2 class="section-title fade-in">Proyek Saya</h2>
+      <p class="section-subtitle fade-in">Karya yang telah saya kerjakan</p>
+      <div class="projects-grid">
+
+        <!-- PROJECT 1: FamLyBook -->
+        <div class="project-card fade-in">
+          <div class="project-img">
+            <img src="FamLyBook.png" alt="Screenshot Aplikasi FamLyBook - Pencatatan Keuangan Laundry">
+          </div>
+          <div class="project-info">
+            <h3>FamLyBook</h3>
+            <p>Platform pencatatan keuangan untuk UMKM Laundry. Mengelola pemasukan, pengeluaran, dan laporan menggunakan Java & Database.</p>
+            <div class="project-tags"><span>Java</span><span>Desktop App</span><span>MySQL</span></div>
+            <div class="project-links">
+              <a href="https://pameran-jti.polije.ac.id/product/106/famly-book" target="_blank" rel="noopener noreferrer">💻 Preview</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROJECT 2: e-konter -->
+        <div class="project-card fade-in">
+          <div class="project-img">
+            <img src="ekonter.png" alt="Screenshot Aplikasi e-konter - Kasir Konter Pulsa">
+          </div>
+          <div class="project-info">
+            <h3>e-konter</h3>
+            <p>Aplikasi kasir dengan fitur generate barcode, pencatatan transaksi, dan cetak laporan harian untuk konter pulsa.</p>
+            <div class="project-tags"><span>Java</span><span>Barcode</span><span>Reporting</span></div>
+            <div class="project-links">
+              <a href="https://pameran-jti.polije.ac.id/product/239/e-konter" target="_blank" rel="noopener noreferrer">💻 Preview</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROJECT 3: OrtuConnect -->
+        <div class="project-card fade-in">
+          <div class="project-img">
+            <img src="ortuconnect.jpg" alt="Screenshot Aplikasi OrtuConnect - Sistem Informasi TK Gondang">
+          </div>
+          <div class="project-info">
+            <h3>OrtuConnect</h3>
+            <p>Penguji fitur, UI/UX, dan kebutuhan pengguna pada sistem absensi & perizinan berbasis Web dan Mobile untuk TK Gondang.</p>
+            <div class="project-tags"><span>Testing</span><span>UI/UX</span><span>Web & Mobile</span></div>
+            <div class="project-links">
+              <!-- <a href="#" target="_blank">📋 Laporan Testing</a> -->
+            </div>
+          </div>
+        </div>
+
+        <!-- PROJECT 4: MasNur -->
+        <div class="project-card fade-in">
+          <div class="project-img">
+            <img src="MasNur.png" alt="Screenshot Aplikasi MasNur - Penyewaan Alat Masjid">
+          </div>
+          <div class="project-info">
+            <h3>MasNur</h3>
+            <p>Aplikasi Web & Mobile untuk profil masjid, manajemen penyewaan alat/gedung, dan basis data menggunakan Java, VS Code & Android Studio.</p>
+            <div class="project-tags"><span>Flutter</span><span>Laravel</span><span>Android Studio</span></div>
+            <div class="project-links">
+              <a href="https://pameran-jti.polije.ac.id/product/426/masnur" target="_blank" rel="noopener noreferrer">💻 Preview</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="kontak">
+    <div class="container">
+      <h2 class="section-title fade-in">Hubungi Saya</h2>
+      <p class="section-subtitle fade-in">Tertarik kolaborasi atau diskusi proyek?</p>
+      <div class="contact-wrapper">
+        <div class="contact-info fade-in">
+          <h3>Ayo Terhubung!</h3>
+          <p>Saya terbuka untuk magang, freelance, atau proyek kampus. Jangan ragu untuk menghubungi saya melalui email atau media sosial.</p>
+          <div class="contact-item">
+            <div class="contact-icon">📧</div>
+            <div><h4>Email</h4><span>fereysidio@email.com</span></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📱</div>
+            <div><h4>WhatsApp</h4><span>+62 812-XXXX-XXXX</span></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div><h4>Lokasi</h4><span>Nganjuk, Jawa Timur</span></div>
+          </div>
+        </div>
+        <form class="contact-form fade-in" onsubmit="handleSubmit(event)">
+          <div class="form-group"><input type="text" placeholder="Nama Lengkap" required /></div>
+          <div class="form-group"><input type="email" placeholder="Alamat Email" required /></div>
+          <div class="form-group"><input type="text" placeholder="Subjek" required /></div>
+          <div class="form-group"><textarea placeholder="Pesan Anda..." required></textarea></div>
+          <button type="submit" class="btn btn-primary">Kirim Pesan ✉️</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <p style="margin-bottom: 20px; font-size: 1.1rem; color: #fff;">Terhubung dengan saya:</p>
+      <div class="footer-socials">
+        <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="social-link" title="GitHub">🐙</a>
+        <a href="https://www.instagram.com/rhckh_bntng_/" target="_blank" rel="noopener noreferrer" class="social-link" title="Instagram">📷</a>
+        <a href="#" target="_blank" rel="noopener noreferrer" class="social-link" title="LinkedIn">💼</a>
+      </div>
+      <p class="footer-text">&copy; 2025 R. Bintang C.D.P. Dibuat dengan ❤️ & ☕</p>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+    });
+    function toggleMenu() { document.getElementById('navLinks').classList.toggle('active'); }
+    function closeMenu() { document.getElementById('navLinks').classList.remove('active'); }
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    function handleSubmit(e) { e.preventDefault(); alert('Terima kasih! Pesan Anda telah terkirim. 🎉'); e.target.reset(); }
+  </script>
+
+</body>
+</html>
